@@ -1,5 +1,5 @@
 param(
-    [ValidateSet("antigravity", "claude", "cursor", "project", "all")]
+    [ValidateSet("antigravity", "codex", "claude", "cursor", "project", "all")]
     [string]$Target = $(if ($env:POTETO_TARGET) { $env:POTETO_TARGET } else { "antigravity" }),
 
     [string]$ProjectDir = $(if ($env:POTETO_PROJECT_DIR) { $env:POTETO_PROJECT_DIR } else { (Get-Location).Path })
@@ -41,11 +41,13 @@ param(
         $Targets = @()
         switch ($Target) {
             "antigravity" { $Targets += (Join-Path $HOME ".gemini\config\skills\poteto-prompt") }
+            "codex"       { $Targets += (Join-Path $HOME ".agents\skills\poteto-prompt") }
             "claude"      { $Targets += (Join-Path $HOME ".claude\skills\poteto-prompt") }
             "cursor"      { $Targets += (Join-Path $HOME ".cursor\skills\poteto-prompt") }
             "project"     { $Targets += (Join-Path $ProjectDir ".agents\skills\poteto-prompt") }
             "all"         {
                 $Targets += (Join-Path $HOME ".gemini\config\skills\poteto-prompt")
+                $Targets += (Join-Path $HOME ".agents\skills\poteto-prompt")
                 $Targets += (Join-Path $HOME ".claude\skills\poteto-prompt")
                 $Targets += (Join-Path $HOME ".cursor\skills\poteto-prompt")
             }

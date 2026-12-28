@@ -33,17 +33,20 @@ irm https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps
 如需装到其他工具目录（或一次性全装）：
 
 ```powershell
+# 安装到 Codex 全局（~/.agents/skills/poteto-prompt）
+iex "& { $(irm 'https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1') } -Target codex"
+
 # 安装到 Claude Code 全局（~/.claude/skills/poteto-prompt）
-$env:POTETO_TARGET="claude"; irm https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1 | iex; Remove-Item Env:POTETO_TARGET
+iex "& { $(irm 'https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1') } -Target claude"
 
 # 安装到 Cursor 全局（~/.cursor/skills/poteto-prompt）
-$env:POTETO_TARGET="cursor"; irm https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1 | iex; Remove-Item Env:POTETO_TARGET
+iex "& { $(irm 'https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1') } -Target cursor"
 
-# 同时安装到 Antigravity + Claude Code + Cursor
-$env:POTETO_TARGET="all"; irm https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1 | iex; Remove-Item Env:POTETO_TARGET
+# 同时安装到 Antigravity + Codex + Claude Code + Cursor
+iex "& { $(irm 'https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1') } -Target all"
 
-# 安装到当前所在项目的 .agents/skills/poteto-prompt
-$env:POTETO_TARGET="project"; irm https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1 | iex; Remove-Item Env:POTETO_TARGET
+# 安装到当前所在项目的 .agents/skills/poteto-prompt（Antigravity 与 Codex 均自动识别）
+iex "& { $(irm 'https://raw.githubusercontent.com/unfinished11/poteto-prompt/main/install.ps1') } -Target project"
 ```
 
 ### 方式二：通过 Git 克隆到技能目录（方便后续 `git pull` 同步更新）
@@ -51,6 +54,9 @@ $env:POTETO_TARGET="project"; irm https://raw.githubusercontent.com/unfinished11
 ```powershell
 # Antigravity 全局
 git clone https://github.com/unfinished11/poteto-prompt.git "$HOME\.gemini\config\skills\poteto-prompt"
+
+# Codex 全局（新版 Codex 统一读取 ~/.agents/skills；不要同时再放进 ~/.codex/skills，否则会重复显示）
+git clone https://github.com/unfinished11/poteto-prompt.git "$HOME\.agents\skills\poteto-prompt"
 
 # Claude Code 全局
 git clone https://github.com/unfinished11/poteto-prompt.git "$HOME\.claude\skills\poteto-prompt"
@@ -61,6 +67,6 @@ git clone https://github.com/unfinished11/poteto-prompt.git "$HOME\.cursor\skill
 
 ## 使用方式
 
-在支持 Agent Skills 的对话中直接说：
-- `用 poteto-prompt 翻译：<你的一句话需求>`
-- `按土豆姐的思路帮我把这句话改写成完整 prompt：<你的一句话需求>`
+- **Codex CLI / IDE 插件**：输入 `$poteto-prompt <你的一句话需求>`（或输入 `/skills` 选择）
+- **ChatGPT 桌面端（Codex）**：在左侧 **Skills** 面板查看，或在对话中输入 `@poteto-prompt <你的一句话需求>`
+- **Antigravity / Claude Code / Cursor**：直接说 `用 poteto-prompt 翻译：<你的一句话需求>` 或 `按土豆姐的思路改写：<你的一句话需求>`
